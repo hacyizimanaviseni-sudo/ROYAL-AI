@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="ROYAL AI is a mobile-friendly workspace for organizing legitimate online work, preparing AI drafts and tracking real payments.">
+<title>ROYAL AI V4 — Complete Work Assistant</title>
+<style>
+:root{--bg:#090911;--panel:#151522;--panel2:#1d1c2c;--gold:#e7bd63;--muted:#a6a6b8;--line:#303044;--white:#f7f5ef;--green:#65d6a2;--red:#ff8585;--blue:#8fbaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#30213f 0,transparent 36%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#10101a;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;z-index:4}
+.brand{display:flex;align-items:center;gap:12px;margin:4px 8px 28px}.crown{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#f4d88f,#a66d20);display:grid;place-items:center;color:#17121a;font-size:24px}.brand b{letter-spacing:2px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}
+.nav{display:grid;gap:6px}.nav button{border:0;text-align:left;padding:12px 13px;border-radius:12px;color:#bdbdca;background:transparent}.nav button.active,.nav button:hover{background:#252337;color:var(--gold)}.nav span{display:inline-block;width:27px}
+.side-note{position:absolute;bottom:22px;left:19px;right:19px;color:var(--muted);font-size:11px;line-height:1.6}.main{padding:27px clamp(16px,4vw,48px);max-width:1400px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.top h1{font-size:27px;margin:5px 0}.status{border:1px solid #345b4b;color:var(--green);padding:8px 12px;border-radius:99px;font-size:11px;white-space:nowrap}
+.welcome{background:linear-gradient(110deg,#30213e,#171725 72%);border:1px solid #493852;border-radius:22px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}.welcome h2{font-size:25px;margin:8px 0}.welcome p{color:#c1bdcc;max-width:650px;line-height:1.6;margin:0}.heroicon{font-size:60px;filter:drop-shadow(0 5px 20px #c99a4d55)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0 22px}.stat,.panel,.module{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.stat label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:8px}.stat small{color:var(--green);font-size:11px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px;gap:10px}.sectionhead h3{margin:0;font-size:17px}.sectionhead small{color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.module{transition:.2s}.module:hover{border-color:#826a43;transform:translateY(-2px)}.module .ico{font-size:25px}.module h4{margin:11px 0 6px}.module p{color:var(--muted);font-size:12px;line-height:1.5;min-height:36px}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#f1d38b,#c18a36);color:#1b1720;font-weight:750}.btn.secondary{background:#29283a;color:#eee;border:1px solid #3c3b50}.btn.danger{background:#49252b;color:#ffc5c5;border:1px solid #713941}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
+.panel{margin-top:16px}.panel h3{margin:0 0 13px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0f0f19;border:1px solid #353548;border-radius:10px;color:var(--white);padding:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:110px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.task{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.task:last-child{border:0}.task small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;color:var(--gold);border:1px solid #655337;border-radius:99px;padding:4px 8px;white-space:nowrap}.muted{color:var(--muted)}.notice{background:#282337;border:1px solid #514263;border-radius:12px;padding:13px;color:#d5cce1;font-size:12px;line-height:1.6;margin-top:14px}.notice.good{border-color:#345b4b;background:#172820}.notice.warn{border-color:#70552c;background:#292216}.empty{color:var(--muted);padding:20px 0;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e7bd63;color:#17121a;padding:11px 18px;border-radius:12px;font-weight:750;display:none;z-index:9;max-width:90%;text-align:center}.footer{color:#777789;font-size:11px;text-align:center;margin:30px 0 12px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar input{max-width:280px}.task-actions{display:flex;gap:6px;flex-wrap:wrap}.task-actions button{padding:7px 10px;font-size:11px}.tag{font-size:10px;color:var(--blue);border:1px solid #354d6c;padding:4px 8px;border-radius:99px}.progress{height:8px;background:#303044;border-radius:99px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#b27c35,#f1d38b);width:0}
+.preview{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:none;margin:10px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.platform-card{background:#10101a;border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0}.platform-card a{color:var(--gold);text-decoration:none}.platform-card a:hover{text-decoration:underline}
+@media(max-width:850px){.app{display:block}.side{height:auto;position:relative;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 4px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav span{width:auto;margin-right:5px}.side-note{display:none}.main{padding:19px 14px}.grid{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}.welcome{padding:20px}.heroicon{font-size:40px}}
+@media(max-width:520px){.modules,.two{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.top h1{font-size:22px}.welcome h2{font-size:21px}.heroicon{display:none}.stat strong{font-size:21px}.task{align-items:flex-start;flex-direction:column}.task-actions{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="crown">♛</div><div><b>ROYAL AI</b><small>WORK • LEARN • EARN</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+  <button data-page="tasks"><span>▤</span>My Tasks</button>
+  <button data-page="assistant"><span>✦</span>AI Workbench</button>
+  <button data-page="agent"><span>⚡</span>AI Agent</button>
+  <button data-page="automation"><span>⟳</span>Smart Automation</button>
+  <button data-page="connect"><span>🔌</span>AI Connections</button>
+  <button data-page="review"><span>▧</span>Image Review</button>
+  <button data-page="platforms"><span>◎</span>Platforms</button>
+  <button data-page="applications"><span>↗</span>Applications</button>
+  <button data-page="earnings"><span>◈</span>Earnings</button>
+  <button data-page="settings"><span>⚙</span>Settings</button>
+ </nav>
+ <div class="side-note">ROYAL AI V4 COMPLETE<br>One workspace for responsible online work.<br><br>Mobile ready • Backend enabled</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">ROYAL WORKSPACE • V4 COMPLETE</div><h1 id="pageTitle">Dashboard</h1></div><div class="status">● Workspace ready</div></header>
+
+<section id="home" class="page">
+ <div class="welcome"><div><div class="eyebrow">WELCOME BACK</div><h2>Your work. Your progress. One place.</h2><p>Plan online tasks, prepare drafts, review images, track real payments and keep a backup of your workspace.</p><div class="actions" style="margin-top:17px"><button class="btn" onclick="showPage('tasks')">＋ Create task</button><button class="btn secondary" onclick="showPage('assistant')">Open AI Workbench</button></div></div><div class="heroicon">♛</div></div>
+ <div class="notice" style="margin:0 0 16px"><b>ROYAL AI V4:</b> Task management, secure backend AI connection, AI drafting, work queue, image notes, platform tracking, applications, earnings and backup/restore. Your information is stored in this browser on this device.</div>
+ <div class="grid">
+  <div class="stat"><label>Recorded earnings</label><strong id="totalEarn">0 RWF</strong><small>Only payments you received</small></div>
+  <div class="stat"><label>Tasks completed</label><strong id="doneCount">0</strong><small>Completed tasks</small></div>
+  <div class="stat"><label>Tasks in progress</label><strong id="openCount">0</strong><small>Open tasks</small></div>
+  <div class="stat"><label>Daily goal</label><strong id="goalShow">5,000 RWF</strong><small>Target, not a guarantee</small></div>
+ </div>
+ <div class="sectionhead"><h3>Work tools</h3><small>Choose a workspace</small></div>
+ <div class="modules">
+  <div class="module"><div class="ico">🖼️</div><h4>Image Review</h4><p>Preview an image, write observations and create an annotation task.</p><button class="btn secondary" onclick="showPage('review')">Open tool</button></div>
+  <div class="module"><div class="ico">⌨️</div><h4>Data Annotation</h4><p>Organize labels, categories and quality-check work.</p><button class="btn secondary" onclick="quickTask('Data annotation','Data annotation')">Create task</button></div>
+  <div class="module"><div class="ico">✍️</div><h4>Writing Assistant</h4><p>Prepare descriptions, summaries and professional replies.</p><button class="btn secondary" onclick="showPage('assistant')">Open tool</button></div>
+ </div>
+ <div class="panel"><h3>Daily goal progress</h3><div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Recorded today</span><b id="todayEarn">0 RWF</b></div><div class="progress"><span id="goalBar"></span></div><small class="muted" id="goalPercent">0% of your daily goal</small></div>
+ <div class="notice warn"><b>Important:</b> ROYAL AI is a local-first work assistant. It does not secretly complete paid jobs, bypass platform rules, or guarantee income. Real platform connections require approved APIs, accounts and secure server-side setup.</div>
+</section>
+
+<section id="tasks" class="page hidden">
+ <div class="panel"><h3>＋ Create a task</h3>
+  <div class="formrow"><div class="field"><label>Task name</label><input id="taskName" placeholder="e.g. Review 20 images"></div><div class="field"><label>Task type</label><select id="taskType"><option>Image review</option><option>Data annotation</option><option>Writing</option><option>Research</option><option>Transcription</option><option>Other</option></select></div></div>
+  <div class="formrow"><div class="field"><label>Platform / client</label><input id="taskPlatform" placeholder="Platform name (optional)"></div><div class="field"><label>Expected pay (RWF)</label><input id="taskPay" type="number" min="0" placeholder="0"></div></div>
+  <div class="formrow"><div class="field"><label>Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div><div class="field"><label>Due date (optional)</label><input id="taskDue" type="date"></div></div>
+  <button class="btn" onclick="addTask()">Save task</button>
+ </div>
+ <div class="panel"><h3>My task list</h3><div class="toolbar"><input id="taskSearch" placeholder="Search tasks..." oninput="renderTasks()"><select id="taskFilter" onchange="renderTasks()" style="max-width:180px"><option value="all">All tasks</option><option value="open">In progress</option><option value="done">Completed</option></select></div><div id="taskList"><div class="empty">No tasks yet. Add your first task above.</div></div></div>
+</section>
+
+<section id="assistant" class="page hidden">
+ <div class="panel"><h3>✦ AI Workbench</h3><p class="muted">Prepare work content and review it before using it on any platform. This offline mode uses local templates; it is not connected to a cloud AI model yet.</p>
+  <div class="field"><label>Choose a tool</label><select id="assistType"><option value="description">Image description</option><option value="summary">Short summary</option><option value="reply">Professional work reply</option><option value="labels">Suggested tags / labels</option><option value="proofread">Clean up text</option><option value="checklist">Task quality checklist</option></select></div>
+  <div class="field"><label>Task instructions or your notes</label><textarea id="assistInput" placeholder="Paste your notes or describe the work..."></textarea></div>
+  <div class="actions"><button class="btn" onclick="generateDraft()">Generate draft</button><button class="btn secondary" onclick="clearAssistant()">Clear</button></div>
+  <div class="field"><label>Editable result</label><textarea id="assistOutput" placeholder="Your draft will appear here..."></textarea></div>
+  <div class="actions"><button class="btn secondary" onclick="copyDraft()">Copy result</button><button class="btn secondary" onclick="useDraftAsTask()">Save result as task</button></div>
+ </div>
+ <div class="notice">To connect a real AI model, ROYAL AI needs a backend service and an API key stored securely on that server. Do not paste private API keys or passwords into this HTML file.</div>
+</section>
+
+
+<section id="agent" class="page hidden">
+ <div class="panel"><h3>⚡ ROYAL AI Agent</h3>
+  <p class="muted">Create a work request, let the connected AI prepare a draft, then review and approve it yourself. You must submit work manually wherever the platform requires it.</p>
+  <div class="field"><label>What should the agent help you do?</label><textarea id="agentPrompt" placeholder="Example: Write 5 clear product descriptions from these notes..."></textarea></div>
+  <div class="formrow"><div class="field"><label>Work category</label><select id="agentCategory"><option>Writing</option><option>Image annotation</option><option>Research summary</option><option>Data labeling</option><option>Customer support draft</option><option>Other</option></select></div><div class="field"><label>Priority</label><select id="agentPriority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+  <div class="actions"><button class="btn" onclick="agentPrepare()">Prepare with AI</button><button class="btn secondary" onclick="agentSaveDraft()">Save request as task</button></div>
+  <div class="field"><label>AI output (review and edit)</label><textarea id="agentOutput" placeholder="AI output appears here after connection..."></textarea></div>
+  <div class="actions"><button class="btn" onclick="approveAgentOutput()">Approve & save result</button><button class="btn secondary" onclick="copyText($('agentOutput').value)">Copy output</button></div>
+  <div id="agentStatus" class="notice">Agent status: waiting for a task. Automatic submission to paid platforms is disabled; you remain in control.</div>
+ </div>
+ <div class="panel"><h3>Automation queue</h3><p class="muted">Queue work items, prepare drafts and track review status. Failed items can be retried after fixing the connection. ROYAL AI does not bypass CAPTCHA, platform restrictions or human-review requirements.</p><div id="agentQueue"><div class="empty">No queued work yet.</div></div></div>
+</section>
+
+
+<section id="automation" class="page hidden">
+ <div class="panel"><h3>⟳ Smart Automation Center</h3>
+  <p class="muted">Turn a list of work instructions into a queue, then let your connected AI backend prepare drafts in sequence. You review and submit every result yourself.</p>
+  <div class="field"><label>Paste one task per line</label><textarea id="batchTasks" placeholder="Write a short product description for these notes...&#10;Summarize this research text...&#10;Suggest accurate image labels from my observations..."></textarea></div>
+  <div class="formrow"><div class="field"><label>Task category</label><select id="batchCategory"><option>Writing</option><option>Image annotation</option><option>Research summary</option><option>Data labeling</option><option>Customer support draft</option><option>Other</option></select></div><div class="field"><label>Priority</label><select id="batchPriority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+  <div class="actions"><button class="btn" onclick="createBatchQueue()">Create work queue</button><button class="btn secondary" onclick="runAutomationQueue()">Run queued drafts</button><button class="btn secondary" onclick="showPage('connect')">Connect AI backend</button></div>
+  <div id="automationStatus" class="notice">Ready. Add tasks above to create a queue. Running drafts requires a working AI backend connection.</div>
+ </div>
+ <div class="panel"><h3>Automation rules</h3>
+  <div class="task"><div><b>Queue tasks in order</b><small>Process one task at a time to avoid overloading your AI service.</small></div><span class="pill">Enabled</span></div>
+  <div class="task"><div><b>Save generated drafts</b><small>Store AI responses in the agent queue for your review.</small></div><span class="pill">Enabled</span></div>
+  <div class="task"><div><b>External platform submission</b><small>Always manual; never bypass platform rules, CAPTCHA or human checks.</small></div><span class="pill">Manual approval</span></div>
+ </div>
+ <div class="panel"><h3>Queue overview</h3><div id="automationQueue"><div class="empty">No queued work yet.</div></div></div>
+</section>
+
+<section id="connect" class="page hidden">
+ <div class="panel"><h3>🔌 Secure ROYAL AI backend</h3>
+  <p class="muted">V4 sends AI requests to a Netlify Function. Your Gemini API key stays on the server and is never stored in this HTML page.</p>
+  <div class="field"><label>Backend endpoint</label><input id="apiEndpoint" value="/.netlify/functions/ai" placeholder="/.netlify/functions/ai"></div>
+  <div class="field"><label>Private access code (same value configured in Netlify)</label><input id="apiSessionToken" type="password" autocomplete="off" placeholder="Enter your ROYAL_AI_ACCESS_CODE"></div>
+  <div class="actions"><button class="btn" onclick="saveConnection()">Save connection</button><button class="btn secondary" onclick="testConnection()">Test backend</button><button class="btn danger" onclick="disconnectAI()">Disconnect</button></div>
+  <div id="connectionStatus" class="notice warn">Backend not tested yet. Deploy the Netlify project and configure the two server environment variables first.</div>
+ </div>
+ <div class="panel"><h3>Required Netlify environment variables</h3>
+  <div class="task"><div><b>GEMINI_API_KEY</b><small>Your provider API key, stored privately in Netlify only.</small></div><span class="pill">Required</span></div>
+  <div class="task"><div><b>ROYAL_AI_ACCESS_CODE</b><small>A private password you create to prevent strangers from using your AI endpoint.</small></div><span class="pill">Required</span></div>
+  <div class="task"><div><b>GEMINI_MODEL</b><small>Optional. Defaults to gemini-2.5-flash.</small></div><span class="pill">Optional</span></div>
+  <div class="notice warn"><b>Security:</b> Never put GEMINI_API_KEY in this page, GitHub, screenshots or messages. If you already exposed a key, revoke it and create a new one. The access code is not a substitute for platform-level rate limiting; keep it private.</div>
+ </div>
+ <div class="panel"><h3>What V4 can and cannot do</h3><p class="muted">The backend can prepare AI drafts and process your work queue. It does not automatically create accounts, bypass CAPTCHA, submit paid work against platform rules, or guarantee earnings. Each work platform needs its own approved integration or a manual workflow.</p></div>
+</section>
+
+<section id="review" class="page hidden">
+ <div class="panel"><h3>▧ Image Review & Annotation</h3><p class="muted">Choose an image from your device to inspect it locally. The image is not uploaded anywhere by this page.</p>
+  <div class="field"><label>Select image</label><input id="imageFile" type="file" accept="image/*" onchange="previewImage(event)"></div>
+  <img id="imagePreview" class="preview" alt="Selected image preview">
+  <div class="field"><label>What do you observe?</label><textarea id="imageNotes" placeholder="Describe visible objects, actions, colors, setting and relevant details..."></textarea></div>
+  <div class="field"><label>Suggested labels (comma separated)</label><input id="imageLabels" placeholder="person, vehicle, outdoor, daytime"></div>
+  <div class="actions"><button class="btn" onclick="makeImageTask()">Save as annotation task</button><button class="btn secondary" onclick="copyImageNotes()">Copy notes</button></div>
+  <div class="notice">This tool helps you write and organize annotations. It does not automatically recognize image contents or submit work to a paid platform. Review every label for accuracy.</div>
+ </div>
+</section>
+
+<section id="platforms" class="page hidden">
+ <div class="panel"><h3>◎ Work platforms</h3><p class="muted">Save links to platforms where you have independently registered. Confirm Rwanda eligibility, age rules, payout options and automation policy on each official site.</p>
+  <div class="formrow"><div class="field"><label>Platform name</label><input id="platName" placeholder="Platform name"></div><div class="field"><label>Official website URL</label><input id="platUrl" placeholder="https://..."></div></div>
+  <button class="btn" onclick="addPlatform()">Add platform</button><div id="platformList" style="margin-top:14px"><div class="empty">No platforms added yet.</div></div>
+ </div>
+ <div class="panel"><h3>Connection status</h3><div class="task"><div><b>AI model API</b><small>Backend connection not configured</small></div><span class="pill">Not connected</span></div><div class="task"><div><b>Paid work platforms</b><small>No official platform APIs connected</small></div><span class="pill">Manual workflow</span></div><div class="task"><div><b>Payments</b><small>Record payments you actually receive</small></div><span class="pill">Manual record</span></div>
+  <div class="notice warn">Never share platform passwords with third-party tools. Do not automate clicks, submissions or account activity unless the platform explicitly permits it.</div>
+ </div>
+</section>
+
+
+<section id="applications" class="page hidden">
+ <div class="panel"><h3>📨 Track a job application</h3><div class="formrow"><div class="field"><label>Company / platform</label><input id="aCompany" placeholder="Company or platform"></div><div class="field"><label>Role / task type</label><input id="aRole" placeholder="Image reviewer, data annotator..."></div></div>
+ <div class="formrow"><div class="field"><label>Application date</label><input id="aDate" type="date"></div><div class="field"><label>Status</label><select id="aStatus"><option>Preparing</option><option>Applied</option><option>Assessment</option><option>Accepted</option><option>Rejected</option><option>No response</option></select></div></div>
+ <div class="field"><label>Follow-up notes / URL</label><input id="aNote" placeholder="Email, next step, job link..."></div><button class="btn" onclick="addApplication()">Save application</button></div>
+ <div class="panel"><h3>Application history</h3><div id="applicationList"><div class="empty">No applications saved yet.</div></div></div>
+</section>
+
+<section id="earnings" class="page hidden">
+ <div class="panel"><h3>◈ Record a payment received</h3><div class="formrow"><div class="field"><label>Amount received (RWF)</label><input id="earnAmount" type="number" min="1" placeholder="e.g. 2500"></div><div class="field"><label>Source</label><input id="earnSource" placeholder="Platform / client"></div></div><button class="btn" onclick="addEarning()">Record payment</button></div>
+ <div class="panel"><h3>− Record a work expense</h3><div class="formrow"><div class="field"><label>Amount (RWF)</label><input id="xAmount" type="number" min="1" placeholder="e.g. 1000"></div><div class="field"><label>Expense description</label><input id="xSource" placeholder="Internet, transport..."></div></div><button class="btn secondary" onclick="addExpense()">Record expense</button></div>
+ <div class="grid"><div class="stat"><label>Total received</label><strong id="gross">0 RWF</strong></div><div class="stat"><label>Total expenses</label><strong id="costs">0 RWF</strong></div><div class="stat"><label>Net recorded</label><strong id="net">0 RWF</strong></div><div class="stat"><label>Payments</label><strong id="payCount">0</strong></div></div>
+ <div class="panel"><h3>Payment history</h3><div id="earningList"><div class="empty">No payments recorded. Only enter money actually received.</div></div></div>
+ <div class="panel"><h3>Expense history</h3><div id="expenseList"><div class="empty">No expenses recorded.</div></div></div>
+ <div class="notice">This is a personal record only. It does not connect to a bank, wallet or MTN Mobile Money and does not verify payments. Enter only money you have actually received.</div>
+</section>
+
+<section id="settings" class="page hidden">
+ <div class="panel"><h3>⚙ Workspace settings</h3><div class="field"><label>Daily earnings goal (RWF)</label><input id="goalInput" type="number" min="0" value="5000"></div><button class="btn" onclick="saveGoal()">Save goal</button>
+  <div class="notice">Your workspace is stored in this browser on this device. Use Backup to keep a copy before clearing browser data or changing phones.</div>
+ </div>
+ <div class="panel"><h3>Backup & restore</h3><p class="muted">Export tasks, earnings, platforms and settings to a JSON backup file. Restore only a backup you trust.</p><div class="actions"><button class="btn" onclick="exportBackup()">Download backup</button><label class="btn secondary" for="backupFile">Restore backup</label><input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div></div>
+ <div class="panel"><h3>Data management</h3><button class="btn danger" onclick="resetData()">Clear all local data</button></div>
+</section>
+
+<div class="footer">ROYAL AI © 2026 • V4 COMPLETE • Secure-backend work assistant</div>
+</main></div><div id="toast" class="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value}catch(e){return fallback}};
+function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){toast('Storage is full or unavailable. Export a backup and free browser storage.');return false}}
+let tasks=read('royal_tasks',[]),earnings=read('royal_earnings',[]),platforms=read('royal_platforms',[]),applications=read('royal_applications',[]),expenses=read('royal_expenses',[]),goal=Number(localStorage.getItem('royal_goal')||5000);
+// Recover safely if an older or damaged browser record is not an array.
+tasks=Array.isArray(tasks)?tasks:[];earnings=Array.isArray(earnings)?earnings:[];platforms=Array.isArray(platforms)?platforms:[];applications=Array.isArray(applications)?applications:[];expenses=Array.isArray(expenses)?expenses:[];goal=Number.isFinite(goal)&&goal>=0?goal:5000;
+function migrateV1(){try{const old=JSON.parse(localStorage.getItem('royal_ai_v1')||'null');if(!old||typeof old!=='object'||localStorage.getItem('royal_v1_migrated'))return;if(!tasks.length&&Array.isArray(old.tasks))tasks=old.tasks.map(t=>({...t,priority:t.priority||'Normal',created:t.created||new Date().toISOString()}));if(!platforms.length&&Array.isArray(old.platforms))platforms=old.platforms.map(x=>({name:x.name||x.company||'Platform',url:x.url||'',note:x.note||''}));if(!earnings.length&&Array.isArray(old.income))earnings=old.income.map(x=>({id:x.id||Date.now()+Math.random(),amount:Number(x.amount)||0,source:x.source||'V1 import',date:x.date||new Date().toISOString()}));if(!applications.length&&Array.isArray(old.applications))applications=old.applications;if(!expenses.length&&Array.isArray(old.expenses))expenses=old.expenses;if(old.goal)goal=Number(old.goal)||goal;localStorage.setItem('royal_v1_migrated','yes');}catch(e){}}
+migrateV1();
+// Commit imported V1 data immediately so the one-time migration flag cannot strand it.
+store('royal_tasks',tasks);store('royal_earnings',earnings);store('royal_platforms',platforms);store('royal_applications',applications);store('royal_expenses',expenses);try{localStorage.setItem('royal_goal',String(goal))}catch(e){toast('Could not save settings. Export a backup.');}
+function save(){store('royal_tasks',tasks);store('royal_earnings',earnings);store('royal_platforms',platforms);store('royal_applications',applications);store('royal_expenses',expenses);try{localStorage.setItem('royal_goal',String(goal))}catch(e){toast('Could not save settings. Export a backup.')}render()}
+function money(n){return new Intl.NumberFormat('en-US').format(Number(n)||0)+' RWF'}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2400)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('pageTitle').textContent=({home:'Dashboard',tasks:'My Tasks',assistant:'AI Workbench',agent:'AI Agent',connect:'AI Connections',review:'Image Review',platforms:'Platforms',applications:'Applications',earnings:'Earnings',settings:'Settings',automation:'Smart Automation'})[p]||'ROYAL AI';window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addTask(prefill,type){let name=prefill||$('taskName').value.trim();if(!name){toast('Enter a task name first');return}tasks.unshift({id:Date.now(),name,type:type||$('taskType').value,platform:$('taskPlatform').value.trim(),pay:Number($('taskPay').value)||0,priority:$('taskPriority').value,due:$('taskDue').value,done:false,created:new Date().toISOString()});['taskName','taskPlatform','taskPay','taskDue'].forEach(id=>$(id).value='');save();toast('Task saved')}
+function quickTask(name,type){$('taskName').value=name;$('taskType').value=type||'Other';showPage('tasks')}
+function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function deleteTask(id){if(confirm('Delete this task?')){tasks=tasks.filter(x=>x.id!==id);save()}}
+function renderTasks(){let q=($('taskSearch')?.value||'').toLowerCase(),f=$('taskFilter')?.value||'all';let list=tasks.filter(t=>(!q||(t.name+' '+t.type+' '+(t.platform||'')).toLowerCase().includes(q))&&(f==='all'||(f==='done'?t.done:!t.done)));$('taskList').innerHTML=list.length?list.map(t=>`<div class="task"><div><b>${esc(t.name)}</b><small>${esc(t.type)}${t.platform?' • '+esc(t.platform):''}${t.pay?' • Expected '+money(t.pay):''}${t.due?' • Due '+esc(t.due):''}</small><div class="toolbar"><span class="tag">${esc(t.priority||'Normal')} priority</span><span class="pill">${t.done?'Completed':'In progress'}</span></div></div><div class="task-actions"><button class="btn secondary" onclick="toggleTask(${t.id})">${t.done?'Undo':'Complete'}</button><button class="btn danger" onclick="deleteTask(${t.id})">Delete</button></div></div>`).join(''):'<div class="empty">No matching tasks.</div>'}
+function addApplication(){let company=$('aCompany').value.trim();if(!company)return toast('Enter company or platform');applications.unshift({id:Date.now(),company,role:$('aRole').value.trim(),date:$('aDate').value||new Date().toISOString().slice(0,10),status:$('aStatus').value,note:$('aNote').value.trim()});['aCompany','aRole','aDate','aNote'].forEach(id=>$(id).value='');save();toast('Application saved')}
+function updateApp(id,val){let a=applications.find(x=>x.id===id);if(a)a.status=val;save()}
+function deleteApp(id){applications=applications.filter(x=>x.id!==id);save()}
+function addExpense(){let amount=Number($('xAmount').value);if(!amount||amount<1)return toast('Enter a valid expense');expenses.unshift({id:Date.now(),amount,source:$('xSource').value.trim()||'Expense',date:new Date().toISOString()});$('xAmount').value='';$('xSource').value='';save();toast('Expense recorded')}
+function addEarning(){let amount=Number($('earnAmount').value);if(!amount||amount<1){toast('Enter a valid payment amount');return}earnings.unshift({id:Date.now(),amount,source:$('earnSource').value.trim()||'Not specified',date:new Date().toISOString()});$('earnAmount').value='';$('earnSource').value='';save();toast('Payment recorded')}
+function addPlatform(){let name=$('platName').value.trim();if(!name){toast('Enter platform name');return}let url=$('platUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){toast('URL must start with https://');return}platforms.push({name,url});$('platName').value='';$('platUrl').value='';save();toast('Platform added')}
+function saveGoal(){goal=Math.max(0,Number($('goalInput').value)||0);save();toast('Goal saved')}
+async function generateDraft(){
+ let s=$('assistInput').value.trim(),type=$('assistType').value;
+ if(!s){toast('Add task notes first');return}
+ $('assistOutput').value='Preparing your draft...';
+ if(geminiApiKey||aiEndpoint){
+  try{
+   const out=await callConnectedAI(s,type);
+   $('assistOutput').value=out;
+   toast('Real AI draft generated');
+   return;
+  }catch(err){
+   $('assistOutput').value='';
+   toast('AI connection failed; using local draft');
+  }
+ }
+ let clean=s.replace(/\s+/g,' ').trim(),out='';
+ if(type==='description')out='Image description draft: '+clean+(/[.!?]$/.test(clean)?'':'.');
+ if(type==='summary')out='Summary: '+clean;
+ if(type==='reply')out='Hello, thank you for the instructions. I have reviewed the task details and will complete the work carefully while following the platform guidelines. Please let me know if any clarification is needed.\n\nMy notes: '+clean;
+ if(type==='labels')out='Suggested tags to verify against the source: '+clean.split(/[ ,.;]+/).filter(Boolean).slice(0,15).join(', ');
+ if(type==='proofread')out=clean.charAt(0).toUpperCase()+clean.slice(1)+(/[.!?]$/.test(clean)?'':'.');
+ if(type==='checklist')out='TASK QUALITY CHECKLIST\n☐ I followed the task instructions.\n☐ My labels/descriptions match the source.\n☐ I checked spelling and formatting.\n☐ I avoided guessing missing details.\n☐ I reviewed the platform rules.\n\nTask notes: '+clean;
+ $('assistOutput').value=out;
+}
+function clearAssistant(){$('assistInput').value='';$('assistOutput').value=''}
+async function copyText(v){if(!v){toast('Nothing to copy');return}try{await navigator.clipboard.writeText(v);toast('Copied')}catch(e){toast('Select the text and copy it manually')}}
+function copyDraft(){copyText($('assistOutput').value)}
+function useDraftAsTask(){let v=$('assistOutput').value.trim();if(!v){toast('Generate a draft first');return}tasks.unshift({id:Date.now(),name:'Review AI workbench draft',type:'Writing',platform:'',pay:0,priority:'Normal',due:'',done:false,notes:v,created:new Date().toISOString()});save();toast('Draft saved as a task')}
+function previewImage(e){let f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose an image file');return}if(f.size>10*1024*1024){toast('Choose an image smaller than 10 MB');return}let r=new FileReader();r.onload=()=>{$('imagePreview').src=r.result;$('imagePreview').style.display='block'};r.readAsDataURL(f)}
+function makeImageTask(){let notes=$('imageNotes').value.trim(),labels=$('imageLabels').value.trim();if(!notes&&!labels){toast('Add image observations or labels first');return}tasks.unshift({id:Date.now(),name:'Image annotation: '+(labels||notes.slice(0,45)),type:'Image review',platform:'',pay:0,priority:'Normal',due:'',done:false,notes:notes,labels:labels,created:new Date().toISOString()});save();toast('Annotation saved as a task')}
+function copyImageNotes(){copyText('Observations: '+$('imageNotes').value+'\\nLabels: '+$('imageLabels').value)}
+function exportBackup(){let data={app:'ROYAL AI',version:'V4 COMPLETE',features:['Task management','AI drafting','Agent queue','Automation queue','Image review','Platform tracking','Earnings tracking'],exportedAt:new Date().toISOString(),tasks,earnings,platforms,applications,expenses,goal,agentQueue};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='royal-ai-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded')}
+function importBackup(e){let file=e.target.files&&e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.earnings)||!Array.isArray(d.platforms))throw new Error('Invalid backup');if(!confirm('Restore this backup? Current local data will be replaced.'))return;tasks=d.tasks;earnings=d.earnings;platforms=d.platforms;applications=Array.isArray(d.applications)?d.applications:[];expenses=Array.isArray(d.expenses)?d.expenses:[];goal=Math.max(0,Number(d.goal)||5000);agentQueue=Array.isArray(d.agentQueue)?d.agentQueue:[];saveQueue();save();toast('Backup restored')}catch(err){toast('Could not read this backup file')}finally{$('backupFile').value=''}};r.readAsText(file)}
+function resetData(){if(confirm('Delete all ROYAL AI tasks, platforms and earnings saved on this device? Download a backup first if needed.')){tasks=[];earnings=[];platforms=[];applications=[];expenses=[];agentQueue=[];saveQueue();goal=5000;save();$('goalInput').value=5000;toast('Local data cleared')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let total=earnings.reduce((a,x)=>a+(Number(x.amount)||0),0),today=new Date().toDateString(),todayTotal=earnings.filter(x=>new Date(x.date).toDateString()===today).reduce((a,x)=>a+(Number(x.amount)||0),0);$('totalEarn').textContent=money(total);$('doneCount').textContent=tasks.filter(x=>x.done).length;$('openCount').textContent=tasks.filter(x=>!x.done).length;$('goalShow').textContent=money(goal);$('goalInput').value=goal;$('todayEarn').textContent=money(todayTotal);let pct=goal?Math.min(100,Math.round(todayTotal/goal*100)):0;$('goalBar').style.width=pct+'%';$('goalPercent').textContent=pct+'% of your daily goal';renderTasks();
+ $('earningList').innerHTML=earnings.length?earnings.map(e=>`<div class="task"><div><b>${money(e.amount)}</b><small>${esc(e.source)} • ${esc(new Date(e.date).toLocaleDateString())}</small></div><span class="pill">Received</span></div>`).join(''):'<div class="empty">No payments recorded. Only enter money actually received.</div>';
+ $('gross').textContent=money(earnings.reduce((a,x)=>a+(Number(x.amount)||0),0));$('costs').textContent=money(expenses.reduce((a,x)=>a+(Number(x.amount)||0),0));$('net').textContent=money(earnings.reduce((a,x)=>a+(Number(x.amount)||0),0)-expenses.reduce((a,x)=>a+(Number(x.amount)||0),0));$('payCount').textContent=earnings.length;
+ $('expenseList').innerHTML=expenses.length?expenses.map(x=>`<div class="task"><div><b>${money(x.amount)}</b><small>${esc(x.source)} • ${esc(new Date(x.date).toLocaleDateString())}</small></div><span class="pill">Expense</span></div>`).join(''):'<div class="empty">No expenses recorded.</div>';
+ $('applicationList').innerHTML=applications.length?applications.map(a=>`<div class="task"><div><b>${esc(a.company)}</b><small>${esc(a.role||'Role not specified')} • ${esc(a.date||'')} ${a.note?' • '+esc(a.note):''}</small></div><div class="task-actions"><select onchange="updateApp(${a.id},this.value)"><option ${a.status==='Preparing'?'selected':''}>Preparing</option><option ${a.status==='Applied'?'selected':''}>Applied</option><option ${a.status==='Assessment'?'selected':''}>Assessment</option><option ${a.status==='Accepted'?'selected':''}>Accepted</option><option ${a.status==='Rejected'?'selected':''}>Rejected</option><option ${a.status==='No response'?'selected':''}>No response</option></select><button class="btn danger" onclick="deleteApp(${a.id})">Delete</button></div></div>`).join(''):'<div class="empty">No applications saved yet.</div>';
+ $('platformList').innerHTML=platforms.length?platforms.map((p,i)=>`<div class="platform-card"><b>${esc(p.name)}</b><div style="margin-top:6px">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open saved website ↗</a>`:'<span class="muted">No website saved</span>'}</div><div class="toolbar"><button class="btn danger" onclick="deletePlatform(${i})">Remove</button></div></div>`).join(''):'<div class="empty">No platforms added yet.</div>'}
+function deletePlatform(i){platforms.splice(i,1);save()}
+
+// V4: secure server-side AI connection. No provider secret is stored in this browser.
+let aiEndpoint = localStorage.getItem('royal_ai_endpoint') || '/.netlify/functions/ai';
+let aiSessionToken = '';
+let geminiApiKey = ''; // Deliberately unused in V4: provider keys belong on the server.
+function saveConnection(){
+ const endpoint=$('apiEndpoint').value.trim();
+ const validRelative=endpoint.startsWith('/')&&!endpoint.startsWith('//');
+ const validHttps=/^https:\/\//i.test(endpoint);
+ if(!validRelative&&!validHttps){toast('Use a same-site path beginning / or an https:// backend URL');return}
+ aiEndpoint=endpoint;
+ try{localStorage.setItem('royal_ai_endpoint',endpoint)}catch(e){toast('Could not save endpoint in browser storage');return}
+ aiSessionToken=$('apiSessionToken').value.trim();
+ $('connectionStatus').className='notice';
+ $('connectionStatus').textContent='Backend address saved. Press Test backend to verify it.';
+ toast('Backend connection settings saved');
+}
+async function testConnection(){
+ if($('apiEndpoint').value.trim())saveConnection();
+ const endpoint=aiEndpoint.replace(/\/$/,'');
+ $('connectionStatus').textContent='Testing secure backend...';
+ try{
+  const headers={};if(aiSessionToken)headers.Authorization='Bearer '+aiSessionToken;
+  const res=await fetch(endpoint,{method:'GET',headers});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||('HTTP '+res.status));
+  $('connectionStatus').className='notice good';
+  $('connectionStatus').textContent=data.message||'Backend is online. Run a real AI test from AI Agent.';
+ }catch(e){
+  $('connectionStatus').className='notice warn';
+  $('connectionStatus').textContent='Backend test failed: '+e.message+'. Check deployment, environment variables and access code.';
+ }
+}
+function disconnectAI(){
+ aiEndpoint='/.netlify/functions/ai';aiSessionToken='';geminiApiKey='';
+ localStorage.removeItem('royal_ai_endpoint');
+ $('apiEndpoint').value=aiEndpoint;$('apiSessionToken').value='';
+ $('connectionStatus').className='notice warn';$('connectionStatus').textContent='Connection settings cleared from this browser.';
+ toast('Connection settings cleared');
+}
+function connectGemini(){toast('V4 uses a secure backend. Add the Gemini key in Netlify environment variables instead.')}
+async function testGemini(){return testConnection()}
+async function callConnectedAI(prompt,category){
+ if(!aiEndpoint)throw new Error('Set the backend endpoint in AI Connections first.');
+ const headers={'Content-Type':'application/json'};
+ if(aiSessionToken)headers.Authorization='Bearer '+aiSessionToken;
+ const response=await fetch(aiEndpoint,{method:'POST',headers,body:JSON.stringify({task:prompt,category,app:'ROYAL AI',version:4})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||('Backend returned HTTP '+response.status));
+ const result=data.output||data.result||data.text;
+ if(typeof result!=='string'||!result.trim())throw new Error('Backend response did not contain AI output.');
+ return result.trim();
+}
+let agentQueue=read('royal_agent_queue',[]);
+function saveQueue(){store('royal_agent_queue',agentQueue);renderAgentQueue();renderAutomationQueue()}
+async function agentPrepare(){
+  const prompt=$('agentPrompt').value.trim();if(!prompt){toast('Describe the work first');return}
+  $('agentStatus').textContent='Preparing your draft...';
+  try{
+    const output=await callConnectedAI(prompt,$('agentCategory').value);
+    $('agentOutput').value=output;$('agentStatus').className='notice good';
+    $('agentStatus').textContent='AI draft ready. Review the result carefully before approving it.';
+    toast('AI draft generated');
+  }catch(e){
+    $('agentStatus').className='notice warn';
+    $('agentStatus').textContent=e.message+' Local fallback: use the AI Workbench templates or configure a backend.';
+    toast('AI connection unavailable');
+  }
+}
+function agentSaveDraft(){
+  const prompt=$('agentPrompt').value.trim();if(!prompt){toast('Describe the work first');return}
+  agentQueue.unshift({id:Date.now(),prompt,category:$('agentCategory').value,priority:$('agentPriority').value,status:'Queued',output:'',created:new Date().toISOString()});
+  saveQueue();toast('Added to agent queue');
+}
+function approveAgentOutput(){
+  const output=$('agentOutput').value.trim(),prompt=$('agentPrompt').value.trim();
+  if(!output){toast('There is no output to approve');return}
+  const item={id:Date.now(),prompt:prompt||'AI work result',category:$('agentCategory').value,priority:$('agentPriority').value,status:'Approved by user',output,created:new Date().toISOString()};
+  agentQueue.unshift(item);saveQueue();
+  tasks.unshift({id:Date.now()+1,name:'Review approved AI result: '+item.category,type:item.category,platform:'',pay:0,priority:item.priority,due:'',done:false,notes:output,created:new Date().toISOString()});
+  save();$('agentStatus').className='notice good';$('agentStatus').textContent='Saved as an approved draft and added to My Tasks. It has not been submitted to an external platform.';
+  toast('Approved draft saved');
+}
+function renderAgentQueue(){
+  const el=$('agentQueue');if(!el)return;
+  el.innerHTML=agentQueue.length?agentQueue.map(x=>`<div class="task"><div><b>${esc(x.category)} — ${esc(x.prompt.slice(0,90))}</b><small>${esc(x.priority)} priority • ${esc(x.status)} • ${new Date(x.created).toLocaleString()}</small>${x.output?'<small>'+esc(x.output.slice(0,150))+'</small>':''}</div><div class="task-actions"><button class="btn secondary" onclick="loadAgentItem(${x.id})">Open</button>${x.status==='Needs attention'?`<button class="btn secondary" onclick="retryAgentItem(${x.id})">Retry</button>`:''}<button class="btn danger" onclick="removeAgentItem(${x.id})">Remove</button></div></div>`).join(''):'<div class="empty">No queued work yet.</div>';
+}
+function loadAgentItem(id){const x=agentQueue.find(q=>q.id===id);if(!x)return;$('agentPrompt').value=x.prompt;$('agentCategory').value=x.category;$('agentPriority').value=x.priority;$('agentOutput').value=x.output||'';toast('Work item opened')}
+function removeAgentItem(id){agentQueue=agentQueue.filter(x=>x.id!==id);saveQueue()}
+function retryAgentItem(id){const item=agentQueue.find(x=>x.id===id);if(!item)return;item.status='Queued';item.error='';saveQueue();showPage('automation');toast('Task returned to the queue')}
+
+
+function renderAutomationQueue(){
+ const el=$('automationQueue');if(!el)return;
+ const pending=agentQueue.filter(x=>['Queued','Waiting','Needs attention'].includes(x.status));
+ el.innerHTML=agentQueue.length?agentQueue.map(x=>`<div class="task"><div><b>${esc(x.category)} — ${esc((x.prompt||'').slice(0,100))}</b><small>${esc(x.priority||'Normal')} • ${esc(x.status||'Queued')}${x.error?' • '+esc(x.error):''}</small>${x.output?'<small>'+esc(x.output.slice(0,180))+'</small>':''}</div><div class="task-actions"><button class="btn secondary" onclick="loadAgentItem(${x.id});showPage('agent')">Review</button></div></div>`).join(''):'<div class="empty">No queued work yet.</div>';
+}
+function createBatchQueue(){
+ const lines=$('batchTasks').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return toast('Enter at least one task, one per line');
+ const category=$('batchCategory').value,priority=$('batchPriority').value;
+ lines.forEach(prompt=>agentQueue.unshift({id:Date.now()+Math.floor(Math.random()*1000000),prompt,category,priority,status:'Queued',output:'',created:new Date().toISOString()}));
+ saveQueue();$('batchTasks').value='';renderAutomationQueue();$('automationStatus').className='notice good';$('automationStatus').textContent=lines.length+' tasks added to the queue. Connect your backend, then run queued drafts.';toast('Work queue created');
+}
+async function runAutomationQueue(){
+ const pending=agentQueue.filter(x=>['Queued','Waiting','Needs attention'].includes(x.status));
+ if(!pending.length){toast('There are no queued tasks');return}
+ if(!aiEndpoint){$('automationStatus').className='notice warn';$('automationStatus').textContent='Configure the secure backend first in AI Connections.';showPage('connect');return}
+ const btns=document.querySelectorAll('button[onclick="runAutomationQueue()"]');btns.forEach(b=>b.disabled=true);
+ let completed=0,failed=0;$('automationStatus').className='notice';$('automationStatus').textContent='Processing '+pending.length+' queued tasks...';
+ try{
+  for(const item of pending){item.status='Preparing';item.error='';saveQueue();renderAutomationQueue();
+   try{item.output=await callConnectedAI(item.prompt,item.category);item.status='Draft ready for review';completed++;}
+   catch(err){item.status='Needs attention';item.error=err.message;failed++;break;}
+   saveQueue();renderAutomationQueue();
+  }
+  $('automationStatus').className=failed?'notice warn':'notice good';$('automationStatus').textContent='Finished: '+completed+' draft(s) prepared; '+failed+' issue(s). Open each result with Review in the AI Agent page and check it before use.';
+ }finally{btns.forEach(b=>b.disabled=false);saveQueue();renderAutomationQueue()}
+}
+
+if(aiEndpoint){$('apiEndpoint').value=aiEndpoint;}
+renderAgentQueue();
+renderAutomationQueue();
+render();
+</script>
+</body>
+</html>
