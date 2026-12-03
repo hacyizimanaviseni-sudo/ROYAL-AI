@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10101b">
 <meta name="description" content="ROYAL AI is a mobile-friendly workspace for organizing legitimate online work, preparing AI drafts and tracking real payments.">
-<title>ROYAL AI V4 — Complete Work Assistant</title>
+<title>ROYAL AI V4 — Work Assistant</title>
 <style>
 :root{--bg:#090911;--panel:#151522;--panel2:#1d1c2c;--gold:#e7bd63;--muted:#a6a6b8;--line:#303044;--white:#f7f5ef;--green:#65d6a2;--red:#ff8585;--blue:#8fbaff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#30213f 0,transparent 36%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -42,14 +42,14 @@
   <button data-page="earnings"><span>◈</span>Earnings</button>
   <button data-page="settings"><span>⚙</span>Settings</button>
  </nav>
- <div class="side-note">ROYAL AI V4 COMPLETE<br>One workspace for responsible online work.<br><br>Mobile ready • Backend enabled</div>
+ <div class="side-note">ROYAL AI V4<br>One workspace for responsible online work.<br><br>Mobile ready • Backend setup required</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">ROYAL WORKSPACE • V4 COMPLETE</div><h1 id="pageTitle">Dashboard</h1></div><div class="status">● Workspace ready</div></header>
+<header class="top"><div><div class="eyebrow">ROYAL WORKSPACE • V4</div><h1 id="pageTitle">Dashboard</h1></div><div class="status">● Workspace ready</div></header>
 
 <section id="home" class="page">
  <div class="welcome"><div><div class="eyebrow">WELCOME BACK</div><h2>Your work. Your progress. One place.</h2><p>Plan online tasks, prepare drafts, review images, track real payments and keep a backup of your workspace.</p><div class="actions" style="margin-top:17px"><button class="btn" onclick="showPage('tasks')">＋ Create task</button><button class="btn secondary" onclick="showPage('assistant')">Open AI Workbench</button></div></div><div class="heroicon">♛</div></div>
- <div class="notice" style="margin:0 0 16px"><b>ROYAL AI V4:</b> Task management, secure backend AI connection, AI drafting, work queue, image notes, platform tracking, applications, earnings and backup/restore. Your information is stored in this browser on this device.</div>
+ <div class="notice" style="margin:0 0 16px"><b>ROYAL AI V4:</b> Task management, local drafting templates, work queue, image notes, platform tracking, applications, earnings and backup/restore. Real AI drafting requires a separately deployed backend. Your information is stored in this browser on this device.</div>
  <div class="grid">
   <div class="stat"><label>Recorded earnings</label><strong id="totalEarn">0 RWF</strong><small>Only payments you received</small></div>
   <div class="stat"><label>Tasks completed</label><strong id="doneCount">0</strong><small>Completed tasks</small></div>
@@ -122,7 +122,7 @@
  <div class="panel"><h3>🔌 Secure ROYAL AI backend</h3>
   <p class="muted">V4 sends AI requests to a Netlify Function. Your Gemini API key stays on the server and is never stored in this HTML page.</p>
   <div class="field"><label>Backend endpoint</label><input id="apiEndpoint" value="/.netlify/functions/ai" placeholder="/.netlify/functions/ai"></div>
-  <div class="field"><label>Private access code (same value configured in Netlify)</label><input id="apiSessionToken" type="password" autocomplete="off" placeholder="Enter your ROYAL_AI_ACCESS_CODE"></div>
+  <div class="field"><label>Private access code (same value configured in Netlify)</label><input id="apiSessionToken" type="password" autocomplete="off" placeholder="Enter your ROYAL_AI_ACCESS_CODE"></div><small class="muted">For safety, this code stays in memory only. Re-enter it after reloading the page, then test the backend.</small>
   <div class="actions"><button class="btn" onclick="saveConnection()">Save connection</button><button class="btn secondary" onclick="testConnection()">Test backend</button><button class="btn danger" onclick="disconnectAI()">Disconnect</button></div>
   <div id="connectionStatus" class="notice warn">Backend not tested yet. Deploy the Netlify project and configure the two server environment variables first.</div>
  </div>
@@ -181,7 +181,7 @@
  <div class="panel"><h3>Data management</h3><button class="btn danger" onclick="resetData()">Clear all local data</button></div>
 </section>
 
-<div class="footer">ROYAL AI © 2026 • V4 COMPLETE • Secure-backend work assistant</div>
+<div class="footer">ROYAL AI © 2026 • V4 • Backend setup required for live AI</div>
 </main></div><div id="toast" class="toast"></div>
 
 <script>
@@ -216,7 +216,7 @@ async function generateDraft(){
  let s=$('assistInput').value.trim(),type=$('assistType').value;
  if(!s){toast('Add task notes first');return}
  $('assistOutput').value='Preparing your draft...';
- if(geminiApiKey||aiEndpoint){
+ if(aiBackendReady){
   try{
    const out=await callConnectedAI(s,type);
    $('assistOutput').value=out;
@@ -258,37 +258,44 @@ function deletePlatform(i){platforms.splice(i,1);save()}
 // V4: secure server-side AI connection. No provider secret is stored in this browser.
 let aiEndpoint = localStorage.getItem('royal_ai_endpoint') || '/.netlify/functions/ai';
 let aiSessionToken = '';
+let aiBackendReady = false; // Only true after a successful backend test in this browser session.
 let geminiApiKey = ''; // Deliberately unused in V4: provider keys belong on the server.
 function saveConnection(){
  const endpoint=$('apiEndpoint').value.trim();
  const validRelative=endpoint.startsWith('/')&&!endpoint.startsWith('//');
  const validHttps=/^https:\/\//i.test(endpoint);
- if(!validRelative&&!validHttps){toast('Use a same-site path beginning / or an https:// backend URL');return}
+ if(!validRelative&&!validHttps){toast('Use a same-site path beginning / or an https:// backend URL');return false}
+ const token=$('apiSessionToken').value.trim();
+ if(!token){toast('Enter your private ROYAL_AI_ACCESS_CODE first');return false}
+ try{localStorage.setItem('royal_ai_endpoint',endpoint)}catch(e){toast('Could not save endpoint in browser storage');return false}
  aiEndpoint=endpoint;
- try{localStorage.setItem('royal_ai_endpoint',endpoint)}catch(e){toast('Could not save endpoint in browser storage');return}
- aiSessionToken=$('apiSessionToken').value.trim();
+ aiSessionToken=token;
+ aiBackendReady=false;
  $('connectionStatus').className='notice';
  $('connectionStatus').textContent='Backend address saved. Press Test backend to verify it.';
  toast('Backend connection settings saved');
+ return true;
 }
 async function testConnection(){
- if($('apiEndpoint').value.trim())saveConnection();
+ if(!saveConnection())return;
  const endpoint=aiEndpoint.replace(/\/$/,'');
  $('connectionStatus').textContent='Testing secure backend...';
  try{
-  const headers={};if(aiSessionToken)headers.Authorization='Bearer '+aiSessionToken;
+  const headers={Authorization:'Bearer '+aiSessionToken};
   const res=await fetch(endpoint,{method:'GET',headers});
   const data=await res.json().catch(()=>({}));
   if(!res.ok)throw new Error(data.error||('HTTP '+res.status));
+  aiBackendReady=true;
   $('connectionStatus').className='notice good';
   $('connectionStatus').textContent=data.message||'Backend is online. Run a real AI test from AI Agent.';
  }catch(e){
+  aiBackendReady=false;
   $('connectionStatus').className='notice warn';
   $('connectionStatus').textContent='Backend test failed: '+e.message+'. Check deployment, environment variables and access code.';
  }
 }
 function disconnectAI(){
- aiEndpoint='/.netlify/functions/ai';aiSessionToken='';geminiApiKey='';
+ aiEndpoint='/.netlify/functions/ai';aiSessionToken='';geminiApiKey='';aiBackendReady=false;
  localStorage.removeItem('royal_ai_endpoint');
  $('apiEndpoint').value=aiEndpoint;$('apiSessionToken').value='';
  $('connectionStatus').className='notice warn';$('connectionStatus').textContent='Connection settings cleared from this browser.';
@@ -308,6 +315,7 @@ async function callConnectedAI(prompt,category){
  return result.trim();
 }
 let agentQueue=read('royal_agent_queue',[]);
+agentQueue=Array.isArray(agentQueue)?agentQueue:[];
 function saveQueue(){store('royal_agent_queue',agentQueue);renderAgentQueue();renderAutomationQueue()}
 async function agentPrepare(){
   const prompt=$('agentPrompt').value.trim();if(!prompt){toast('Describe the work first');return}
